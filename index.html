@@ -108,7 +108,8 @@ button{font:inherit;padding:6px 14px;cursor:pointer;border-radius:10px;border:1p
 <script>
 // ===== HIER ANPASSEN =====
 const ERSTES_AUDIO = 9;    // erstes Kapitel mit Audio (Fenster davor sind abgedunkelt und nicht anklickbar)
-// Audiodateien in den Ordner audio/ legen: audio/fenster9.mp3, audio/fenster10.mp3, ... (Nummer = Kapitel), optional audio/gruss.mp3
+// Audiodateien im Ordner audio/: audio/audio9.mp3, audio/audio10.mp3, ... (Nummer = Kapitel), optional audio/gruss.mp3
+const audioDatei = nr => "audio/audio"+nr+".mp3";
 const AUDIO_ORDNER = "audio/";
 // Bilder im Bilderbuch (freiwillig, 1 oder 2 pro Kapitel): bild1_1.jpg, bild1_2.jpg, bild2_1.jpg, ... (auch .png)
 // Abschiedsgruss hinter dem Mond (Text frei änderbar; optional gruss.mp3 in den Ordner legen)
@@ -208,7 +209,7 @@ function oeffnen(nr){
   document.getElementById("f"+nr).classList.add("offen"); merken(nr); mondPruefen();
   haus.classList.add("hinein");
   setTimeout(()=>{if(aktuell===nr)stube.classList.add("da")},900);
-  audio.src=AUDIO_ORDNER+"fenster"+nr+".mp3";
+  audio.src=audioDatei(nr);
   buch.hidden=true; buch.classList.remove("leuchtet");
   if(!OHNE_BUCH.includes(nr)){buch.hidden=false;buch.classList.add("leuchtet")}
   audio.play().catch(()=>{});
@@ -217,7 +218,7 @@ audio.onended=()=>{
   if(aktuell===16){try{localStorage.setItem("kalenderhaus_ende","1")}catch(e){}mondPruefen();meldung.textContent="Die Geschichte ist zu Ende. Schaut draussen nach dem Mond!"}
 };
 audio.onplaying=()=>{};
-audio.onerror=()=>{if(aktuell)meldung.textContent="Für dieses Kapitel fehlt noch die Datei "+AUDIO_ORDNER+"fenster"+aktuell+".mp3"};
+audio.onerror=()=>{if(aktuell)meldung.textContent="Für dieses Kapitel fehlt noch die Datei "+audioDatei(aktuell)};
 document.getElementById("zu").onclick=()=>{schliesseBuch();aktuell=0;audio.pause();stube.classList.remove("da");haus.classList.remove("hinein")};
 // Bilderbuch
 function suche(nr,teil){
